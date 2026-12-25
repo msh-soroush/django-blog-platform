@@ -33,6 +33,7 @@ A personal website and blog built with Python and Django. This project is curren
 - `config/` — Django project settings and URL configuration
 - `blog/` — Blog application
 - `myweb/` — Personal website application
+- `accounts/` — User accounts application
 - `templates/` — HTML templates
 - `statics/` — CSS, JavaScript, fonts, and static images
 - `media/` — Local media files
@@ -40,22 +41,49 @@ A personal website and blog built with Python and Django. This project is curren
 ## Installation
 
 1. Clone the repository.
-2. Create and activate a Python virtual environment.
-3. Install the dependencies from `requirements.txt`.
-4. Configure the `DJANGO_SECRET_KEY` environment variable.
+2. Create and activate a virtual environment.
+3. Install dependencies.
+4. Configure environment variables.
 5. Run database migrations.
 6. Start the development server.
+
+### Windows
+
+Create a virtual environment:
 
 ```bash
 python -m venv venv
 ```
 
-On Windows:
+Activate it:
 
 ```bat
 venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
 python -m pip install -r requirements.txt
+```
+
+Create your `.env` file by copying `.env.example`:
+
+```bat
+copy .env.example .env
+```
+
+Edit `.env` and replace the sample `SECRET_KEY` with your own secret key.
+
+Run migrations:
+
+```bash
 python manage.py migrate
+```
+
+Start the development server:
+
+```bash
 python manage.py runserver
 ```
 
