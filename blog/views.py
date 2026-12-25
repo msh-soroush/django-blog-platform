@@ -5,6 +5,8 @@ from blog.forms import CommentForm
 from django.contrib import messages
 from django.urls import reverse
 from django.http import HttpResponse , HttpResponseRedirect
+from django.db.models import F
+
 
 def blog_home(request,**kwargs):
     posts=Post.objects.filter(status=1).order_by('-published_date')
@@ -30,6 +32,12 @@ def blog_single(request, pid):
     post = get_object_or_404(posts, pk=pid)
     if post.login_require and not request.user.is_authenticated:
         return redirect('accounts:login')
+
+    if request.method == 'GET':
+        Post.objects.filter(pk=post.pk).update(
+            counted_view=F('counted_view') + 1
+        )
+        post.refresh_from_db(fields=['counted_view'])
     if request.method == 'POST':
         form = CommentForm(request.POST)
 
@@ -42,6 +50,7 @@ def blog_single(request, pid):
             return redirect('blog:single', pid=pid)
 
         else:
+            print(form.errors)
             messages.error(request, "Your comment wasn't submitted")
 
     else:
