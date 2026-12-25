@@ -16,9 +16,7 @@ def contact(request):
         form = ContactForm(request.POST)
 
         if form.is_valid():
-           ticket = form.save(commit=False)   
-           ticket.name = 'unknown'             
-           ticket.save()                      
+           form.save()                         
            messages.add_message(request, messages.SUCCESS, 'your ticket submited successfully')
            return redirect('myweb:contact')
         else:
