@@ -28,7 +28,8 @@ def blog_home(request,**kwargs):
 def blog_single(request, pid):
     posts = Post.objects.filter(status=1).order_by('-published_date')
     post = get_object_or_404(posts, pk=pid)
-
+    if post.login_require and not request.user.is_authenticated:
+        return redirect('accounts:login')
     if request.method == 'POST':
         form = CommentForm(request.POST)
 
@@ -46,32 +47,31 @@ def blog_single(request, pid):
     else:
         form = CommentForm()
 
-    if not post.login_require:
-        comments = Comment.objects.filter(
-            post=post,
-            approved=True
-        ).order_by('-created_date')
+   
+    comments = Comment.objects.filter(
+        post=post,
+        approved=True
+    ).order_by('-created_date')
 
-        previous_post = posts.filter(
-            published_date__lt=post.published_date
-        ).last()
+    previous_post = posts.filter(
+        published_date__lt=post.published_date
+    ).last()
 
-        next_post = posts.filter(
-            published_date__gt=post.published_date
-        ).first()
+    next_post = posts.filter(
+        published_date__gt=post.published_date
+    ).first()
 
-        context = {
-            'posts': posts[:3],
-            'post': post,
-            'previous_post': previous_post,
-            'next_post': next_post,
-            'comments': comments,
-            'form': form
-        }
+    context = {
+        'posts': posts[:3],
+        'post': post,
+        'previous_post': previous_post,
+        'next_post': next_post,
+        'comments': comments,
+        'form': form
+    }
 
-        return render(request, "blog/blog-single.html", context)
-    else:
-        return HttpResponseRedirect(reverse('accounts:login'))
+    return render(request, "blog/blog-single.html", context)
+   
 def test(request):
     
     return render(request,"blog/test.html",)
