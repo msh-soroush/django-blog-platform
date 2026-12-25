@@ -64,11 +64,11 @@ def blog_single(request, pid):
 
     previous_post = posts.filter(
         published_date__lt=post.published_date
-    ).last()
+    ).first()
 
     next_post = posts.filter(
         published_date__gt=post.published_date
-    ).first()
+    ).last()
 
     context = {
         'posts': posts[:3],
