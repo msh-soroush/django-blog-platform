@@ -2,7 +2,7 @@ from django.shortcuts import render ,redirect
 from django.contrib.auth import authenticate, login , logout 
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
-
+from django.views.decorators.http import require_POST
 
 def login_view(request):
     if request.user.is_authenticated:
@@ -28,7 +28,7 @@ def login_view(request):
 
     return render(request, 'accounts/login.html', {'error': error})
 
-
+@require_POST
 @login_required
 def logout_view(request):
    

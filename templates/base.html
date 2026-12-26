@@ -42,7 +42,15 @@
                         <ul>
                             {% if request.user.is_authenticated %}
                             <li><a href="#">Logged In As {{request.user.username}} ✅</a></li>
-                            <li><a href="{% url 'accounts:logout' %}">Logout 🔴</a></li>
+                            <li>
+                                <form method="post" action="{% url 'accounts:logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            style="background:none; border:none; color:white; cursor:pointer; padding:0;">
+                                        Logout 🔴
+                                    </button>
+                                </form>
+                            </li>
                             {% else %}
                             <li><a href="{% url 'accounts:login' %}">Login</a></li>
                             <li><a href="{% url 'accounts:signup' %}">Sign Up</a></li>
