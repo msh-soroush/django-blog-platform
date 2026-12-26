@@ -3,7 +3,14 @@ from django.contrib.auth import authenticate, login , logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.views.decorators.http import require_POST
+from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
+from django.views.decorators.cache import never_cache
 
+
+
+@sensitive_post_parameters('password')
+@sensitive_variables('password')
+@never_cache
 def login_view(request):
     if request.user.is_authenticated:
         return redirect('/')
