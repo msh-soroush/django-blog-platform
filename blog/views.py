@@ -39,7 +39,7 @@ def blog_single(request, pid):
         )
         post.refresh_from_db(fields=['counted_view'])
     if request.method == 'POST':
-        form = CommentForm(request.POST)
+        form = CommentForm(request.POST, user=request.user)
 
         if form.is_valid():
             comment = form.save(commit=False)
@@ -54,7 +54,7 @@ def blog_single(request, pid):
             messages.error(request, "Your comment wasn't submitted")
 
     else:
-        form = CommentForm()
+        form = CommentForm(user=request.user)
 
    
     comments = Comment.objects.filter(

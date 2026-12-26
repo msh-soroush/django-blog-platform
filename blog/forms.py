@@ -7,4 +7,16 @@ class CommentForm(forms.ModelForm):
     
     class Meta:
         model=Comment
-        fields=['post','name','email','subject','massage',]
+        fields=['name','email','subject','massage',]
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if user and user.is_authenticated:
+            self.fields['name'].initial = (
+                user.first_name or user.username
+            )
+            self.fields['name'].disabled = True
+
+            if user.email:
+                self.fields['email'].initial = user.email
+                self.fields['email'].disabled = True
