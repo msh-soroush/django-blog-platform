@@ -9,7 +9,7 @@ class PostAdmin(SummernoteModelAdmin):
     list_filter=('status',)
     search_fields=['title','content']
     summernote_fields = ('content',)
-
+    ordering = ('-created_date',)
 
 class CommentAdmin(admin.ModelAdmin):
     date_hierarchy='created_date'
