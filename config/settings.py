@@ -179,3 +179,20 @@ AXES_FAILURE_LIMIT = 5
 AXES_COOLOFF_TIME = timedelta(minutes=15)
 AXES_LOCKOUT_PARAMETERS = [['username', 'ip_address']]
 AXES_RESET_ON_SUCCESS = True
+
+def can_upload_attachment(request):
+    return (
+        request.user.is_authenticated
+        and request.user.is_staff
+        and (
+            request.user.has_perm('blog.add_post')
+            or request.user.has_perm('blog.change_post')
+        )
+    )
+
+
+SUMMERNOTE_CONFIG = {
+    'attachment_require_authentication': True,
+    'test_func_upload_view': can_upload_attachment,
+    'attachment_filesize_limit': 5 * 1024 * 1024,
+}

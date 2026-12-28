@@ -22,7 +22,7 @@ from django.contrib.sitemaps.views import sitemap
 from myweb.sitemaps import StaticViewSitemap
 from blog.sitemaps import BlogSitemap
 import debug_toolbar
- 
+from blog.views import CustomSummernoteUpload
 
 
 app_name='myweb'
@@ -43,6 +43,11 @@ urlpatterns = [
         name="django.contrib.sitemaps.views.sitemap",
     ),     
     path('accounts/',include('accounts.urls')) ,
+    path(
+        'summernote/upload_attachment/',
+        CustomSummernoteUpload.as_view(),
+    ),
+path('summernote/', include('django_summernote.urls')),
     path('summernote/', include('django_summernote.urls')),
     path('robots.txt',include('robots.urls')) ,  
     path('__debug__/',include(debug_toolbar.urls))

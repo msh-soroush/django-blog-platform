@@ -6,7 +6,9 @@ from django.contrib import messages
 from django.urls import reverse
 from django.http import HttpResponse , HttpResponseRedirect
 from django.db.models import F , Q
-
+from django_summernote.views import SummernoteUploadAttachment
+from django.http import JsonResponse
+from blog.forms import CustomUploadForm
 
 def blog_home(request,**kwargs):
     posts=Post.objects.filter(status=1).order_by('-published_date')
@@ -108,3 +110,24 @@ def blog_search(request):
 
     context = {'posts': posts}
     return render(request, 'blog/blog-home.html', context)
+
+
+class CustomSummernoteUpload(SummernoteUploadAttachment):
+
+    def post(self, request, *args, **kwargs):
+
+        for file in request.FILES.getlist('files'):
+
+            form = CustomUploadForm(
+                files={'file': file}
+            )
+
+            if not form.is_valid():
+                return JsonResponse({
+                    'status': 'false',
+                    'message': form.errors['file'][0]
+                }, status=400)
+
+            file.seek(0)
+
+        return super().post(request, *args, **kwargs)
