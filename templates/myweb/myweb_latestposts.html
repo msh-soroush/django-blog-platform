@@ -33,7 +33,13 @@
                             <h4 class="title">{{post.title}}</h4>
                         </a>
                         <p>
-                            {{post.content|truncatechars:25}}
+                            {% if post.login_require and not request.user.is_authenticated %}
+                                🔒 Please
+                                <a href="{% url 'accounts:login' %}">log in</a>
+                                to read this article.
+                            {% else %}
+                                {{ post.content|truncatechars:25 }}
+                            {% endif %}
                         </p>
                         <h6 class="date">{{post.published_date|date:"D d M Y" }}</h6>
                     </div>

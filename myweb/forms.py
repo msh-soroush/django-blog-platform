@@ -15,10 +15,10 @@ class ContactForm(forms.ModelForm):
     captcha = CaptchaField()
     class Meta:
         model=contact
-        fields='__all__'
+        fields= ['name', 'email', 'subject', 'massage']
 
 class NewsletterForm(forms.ModelForm):
 
         class Meta:
             model=Newsletter
-            fields='__all__'  
+            fields= ['email']
