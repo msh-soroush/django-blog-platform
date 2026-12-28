@@ -5,7 +5,7 @@ from blog.forms import CommentForm
 from django.contrib import messages
 from django.urls import reverse
 from django.http import HttpResponse , HttpResponseRedirect
-from django.db.models import F
+from django.db.models import F , Q
 
 
 def blog_home(request,**kwargs):
@@ -93,10 +93,18 @@ def blog_category(request,cat_name):
 
 def blog_search(request):
     posts=Post.objects.filter(status=1)
-    if request.method=='GET':
-        posts=posts.filter(content__contains=request.GET.get('s'))
+    query = request.GET.get('s', '').strip()
+    if query:
+        if request.user.is_authenticated:
+            posts = posts.filter(
+                Q(title__icontains=query) |
+                Q(content__icontains=query)
+            )
+        else:
+            posts = posts.filter(
+                Q(title__icontains=query) |
+                Q(content__icontains=query, login_require=False)
+            )
 
-    context={'posts':posts}
-
-    return render(request,"blog/blog-home.html",context) 
-
+    context = {'posts': posts}
+    return render(request, 'blog/blog-home.html', context)

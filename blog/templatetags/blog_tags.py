@@ -27,9 +27,12 @@ def postcategories():
     return {'categories':cat_dict}
 
 
-@register.inclusion_tag("myweb/myweb_latestposts.html")
-def latestposts():
+@register.inclusion_tag("myweb/myweb_latestposts.html",takes_context=True)
+def latestposts(context):
     posts = Post.objects.filter(status=1).order_by('-published_date')[:6]
-    return {'posts':posts}
+    return {
+        'posts': posts,
+        'request': context['request']
+    }
     
 

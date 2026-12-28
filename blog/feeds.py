@@ -8,7 +8,10 @@ class LatestEntriesFeed(Feed):
     description = "blog things."
 
     def items(self):
-        return Post.objects.filter(status=True)
+        return Post.objects.filter(
+            status=True,
+            login_require=False
+            )
 
     def item_title(self, item):
         return item.title
